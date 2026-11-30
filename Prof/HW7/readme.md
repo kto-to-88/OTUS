@@ -11,8 +11,31 @@
 **Часть схемы сети, над которой будет производиться настройка.**
 
 ![](./jpg/iBGP.PNG)
+## ___________________________________________________________________
+
+### Ход работы
 
 ##### Настройте iBGP в офисе Москва между маршрутизаторами R14 и R15.
 
-
-
+```
+R14:
+router bgp 1001
+ bgp log-neighbor-changes
+ network 10.0.0.14 mask 255.255.255.254
+ network 10.0.0.26 mask 255.255.255.254
+ network 14.14.14.14 mask 255.255.255.255
+ neighbor 10.0.0.26 remote-as 101
+ neighbor 15.15.15.15 remote-as 1001
+ neighbor 15.15.15.15 update-source Loopback0
+!
+R15:
+router bgp 1001
+ bgp router-id 15.15.15.15
+ bgp log-neighbor-changes
+ network 10.0.0.14 mask 255.255.255.254
+ network 10.0.0.18 mask 255.255.255.254
+ network 15.15.15.15 mask 255.255.255.255
+ neighbor 10.0.0.18 remote-as 301
+ neighbor 14.14.14.14 remote-as 1001
+ neighbor 14.14.14.14 update-source Loopback0
+```
